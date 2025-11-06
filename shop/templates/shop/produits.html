@@ -1,0 +1,22 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h2 class="mb-4">Tous les produits</h2>
+
+<div class="row">
+  {% for product in product_object %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100">
+      <img src="{{ product.image }}" class="card-img-top" alt="{{ product.title }}">
+      <div class="card-body">
+        <h5>{{ product.title }}</h5>
+        <p class="text-muted">{{ product.price }} MAD</p>
+        <a href="{% url 'ajouter_au_panier' product.id %}" class="btn btn-success btn-sm">Ajouter au panier</a>
+        <a href="{% url 'retirer_du_panier' product.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>Aucun produit disponible.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h2>Catégorie : {{ category.name }}</h2>
+
+<div class="row mt-4">
+  {% for product in products %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100">
+      <img src="{{ product.image }}" class="card-img-top" alt="{{ product.title }}">
+      <div class="card-body">
+        <h5>{{ product.title }}</h5>
+        <p>{{ product.price }} MAD</p>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>Aucun produit trouvé dans cette catégorie.</p>
+  {% endfor %}
+</div>
+{% endblock %}

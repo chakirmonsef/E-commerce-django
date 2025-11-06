@@ -1,0 +1,41 @@
+{% extends "shop/base.html" %}
+{% block content %}
+
+<h2>Mon panier</h2>
+
+{% if cart and cart.items.all %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Produit</th>
+      <th>Quantité</th>
+      <th>Prix</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart.items.all %}
+    <tr>
+      <td>{{ item.product.title }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.product.price|floatformat:2 }} MAD</td>
+      <td>
+        <a href="{% url 'retirer_du_panier' item.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><strong>Total :</strong> {{ cart.total_price|floatformat:2 }} MAD</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-success">Payer avec PayPal</button>
+</form>
+
+{% else %}
+<p>Votre panier est vide.</p>
+{% endif %}
+
+{% endblock %}
